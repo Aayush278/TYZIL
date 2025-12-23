@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tyzil - Stop Learning, Start Building</title>
+    <meta name="description" content="Tyzil turns tutorial addicts into skilled builders. Real projects, real feedback, real skills - no more fake learning.">
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800&family=Manrope:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+:root {
+    --primary-black: #000000;
+    --purple-primary: #b76e79;
+    --purple-secondary: #c97f8a;
+    --purple-light: #d4919b;
+    --purple-accent: #b08968;
+    --text-color: #d1d5db;
+    --text-muted: #9ca3af;
+    --card-bg: #111111;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-weight: 300;
+    background: var(--primary-black);
+    color: var(--text-color);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+}
+
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Manrope', sans-serif;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+
+#background-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    background: var(--primary-black);
+}
+
+
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(183, 110, 121, 0.2);
+    z-index: 1000;
+    padding: 18px 0;
+    transition: all 0.3s ease;
+}
+
+.navbar.scrolled {
+    background: rgba(0, 0, 0, 0.98);
+    border-bottom: 1px solid rgba(183, 110, 121, 0.3);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    padding: 15px 0;
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-img {
+    height: 65px;
+    width: auto;
+    transition: transform 0.3s ease;
+    filter: drop-shadow(0 2px 8px rgba(183, 110, 121, 0.3));
+}
+
+.logo-img:hover {
+    transform: scale(1.05);
+}
+
+.logo-text {
+    font-family: 'Manrope', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--purple-light);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 35px;
+}
+
+.nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 400;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    padding: 8px 0;
+    letter-spacing: 0.5px;
+    position: relative;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--purple-accent);
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--purple-accent);
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.nav-links a:focus {
+    outline: 2px solid var(--purple-accent);
+    outline-offset: 3px;
+}
+
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 28px;
+    height: 24px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 10001;
+    position: relative;
+}
+
+.hamburger:focus {
+    outline: 2px solid var(--purple-accent);
+    outline-offset: 5px;
+}
+
+.hamburger-line {
+    width: 28px;
+    height: 2px;
+    background: var(--purple-light);
+    border-radius: 10px;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    position: relative;
+    transform-origin: center;
+}
+
+.hamburger.active .hamburger-line:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.hamburger.active .hamburger-line:nth-child(2) {
+    opacity: 0;
+    transform: translateX(-20px);
+}
+
+.hamburger.active .hamburger-line:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 120px 0 80px;
+}
+
+.hero-content {
+    text-align: center;
+    max-width: 900px;
+}
+
+.hero-title {
+    font-size: clamp(2.5rem, 7vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    margin-bottom: 30px;
+    background: linear-gradient(135deg, 
+        #ffffff 0%, 
+        var(--purple-accent) 50%, 
+        var(--purple-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -2px;
+}
+
+.hero-subtitle {
+    font-size: clamp(1.1rem, 3.5vw, 1.4rem);
+    color: var(--text-color);
+    margin-bottom: 50px;
+    font-weight: 300;
+    letter-spacing: 0.3px;
+    line-height: 1.7;
+}
+
+.cta-container {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    align-items: center;
+}
+
+.buy-now-section {
+    text-align: center;
+}
+
+.buy-now-text {
+    font-size: clamp(1.1rem, 3vw, 1.3rem);
+    color: var(--text-color);
+    margin-bottom: 20px;
+    font-weight: 600;
+    text-align: center;
+    letter-spacing: 0.5px;
+}
+
+.buy-now-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #b08968 0%, #d4919b 100%);
+    color: #ffffff;
+    padding: 20px 50px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: clamp(1rem, 3vw, 1.15rem);
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 30px rgba(176, 137, 104, 0.4);
+    position: relative;
+    overflow: hidden;
+    min-width: 220px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.buy-now-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+        transparent, 
+        rgba(255, 255, 255, 0.3), 
+        transparent);
+    transition: left 0.6s ease;
+}
+
+.buy-now-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(176, 137, 104, 0.5);
+}
+
+.buy-now-btn:hover::before {
+    left: 100%;
+}
+
+.buy-now-btn:focus {
+    outline: 2px solid var(--purple-accent);
+    outline-offset: 3px;
+}
+
+
+.section {
+    padding: 80px 0;
+    position: relative;
+}
+
+.section-title {
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    font-weight: 200;
+    text-align: center;
+    margin-bottom: 20px;
+    color: #ffffff;
+    letter-spacing: -1px;
+}
+
+.section-title strong {
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--purple-accent), var(--purple-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.section-subtitle {
+    font-size: clamp(1rem, 3vw, 1.25rem);
+    text-align: center;
+    color: var(--text-muted);
+    margin-bottom: 60px;
+    max-width: 750px;
+    margin-left: auto;
+    margin-right: auto;
+    font-weight: 300;
+    line-height: 1.8;
+}
+
+.section-subtitle strong {
+    color: var(--purple-light);
+    font-weight: 600;
+}
+
+.colorized-subtitle {
+    background: linear-gradient(135deg, #ffffff 0%, var(--purple-accent) 50%, var(--purple-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 600;
+}
+
+
+.video-section {
+    background: linear-gradient(135deg, var(--primary-black) 0%, #0a0a0a 100%);
+}
+
+.video-section-title {
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 50px;
+    color: #ffffff;
+    letter-spacing: -1px;
+}
+
+.video-container {
+    max-width: 100%;
+    width: 100%;
+    margin: 0 auto;
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(183, 110, 121, 0.3);
+    box-shadow: 0 20px 50px rgba(183, 110, 121, 0.2);
+    background: var(--card-bg);
+    transition: all 0.3s ease;
+}
+
+.video-container:hover {
+    box-shadow: 0 25px 60px rgba(183, 110, 121, 0.3);
+    transform: translateY(-3px);
+}
+
+.video-container iframe {
+    width: 100%;
+    height: 250px;
+    display: block;
+    border: none;
+}
+
+
+.problem-section {
+    background: linear-gradient(135deg, var(--primary-black) 0%, #0f0a0f 100%);
+}
+
+.problem-content {
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.problem-text {
+    font-size: clamp(1.2rem, 4vw, 1.5rem);
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--text-color);
+    margin-bottom: 30px;
+    letter-spacing: 0.3px;
+}
+
+.problem-text strong {
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.problem-highlight {
+    color: var(--purple-accent);
+    font-weight: 800;
+    position: relative;
+    display: inline-block;
+}
+
+.problem-highlight::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--purple-primary), var(--purple-accent), var(--purple-light));
+    background-size: 200% 100%;
+    animation: underlineFlow 2s ease-in-out infinite;
+    border-radius: 2px;
+}
+
+
+.features-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+    margin-top: 60px;
+}
+
+.feature-card {
+    background: var(--card-bg);
+    padding: 40px 35px;
+    border-radius: 12px;
+    border: 1px solid rgba(183, 110, 121, 0.2);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(183, 110, 121, 0.05), transparent);
+    transition: left 0.6s ease;
+}
+
+.feature-card:hover::before {
+    left: 100%;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(183, 110, 121, 0.2);
+    border-color: rgba(183, 110, 121, 0.5);
+}
+
+.feature-icon {
+    font-size: 2.5rem;
+    color: var(--purple-accent);
+    margin-bottom: 25px;
+}
+
+.feature-title {
+    font-size: clamp(1.3rem, 4vw, 1.5rem);
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+}
+
+.feature-description {
+    color: var(--text-muted);
+    line-height: 1.7;
+    font-size: clamp(0.95rem, 3vw, 1.05rem);
+    font-weight: 300;
+}
+
+
+.team-section {
+    background: linear-gradient(135deg, var(--primary-black) 0%, #0a0a0a 100%);
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 35px;
+    margin-top: 60px;
+}
+
+.team-card {
+    text-align: center;
+    padding: 45px 35px;
+    background: var(--card-bg);
+    border-radius: 12px;
+    border: 1px solid rgba(183, 110, 121, 0.2);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.team-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(183, 110, 121, 0.05), transparent);
+    transition: left 0.6s ease;
+}
+
+.team-card:hover::before {
+    left: 100%;
+}
+
+.team-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(183, 110, 121, 0.2);
+    border-color: rgba(183, 110, 121, 0.5);
+}
+
+.team-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--purple-primary) 0%, var(--purple-light) 100%);
+    margin: 0 auto 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    box-shadow: 0 10px 25px rgba(183, 110, 121, 0.3);
+}
+
+.team-avatar svg {
+    width: 50px;
+    height: 50px;
+    fill: #ffffff;
+}
+
+.team-name {
+    font-size: clamp(1.3rem, 4vw, 1.5rem);
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+.team-role {
+    color: var(--text-muted);
+    font-size: clamp(0.95rem, 3vw, 1.05rem);
+    font-weight: 300;
+    letter-spacing: 0.3px;
+}
+
+
+.faq-section {
+    background: var(--card-bg);
+}
+
+.faq-container {
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.faq-item {
+    margin-bottom: 18px;
+    border: 1px solid rgba(183, 110, 121, 0.2);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.faq-item:hover {
+    border-color: rgba(183, 110, 121, 0.4);
+}
+
+.faq-question {
+    background: var(--primary-black);
+    padding: 22px;
+    cursor: pointer;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: clamp(1rem, 3vw, 1.1rem);
+    transition: all 0.3s ease;
+}
+
+.faq-question:hover {
+    background: #0a0a0a;
+}
+
+.faq-question.active {
+    color: var(--purple-accent);
+    font-weight: 700;
+}
+
+.faq-toggle {
+    font-size: clamp(1.3rem, 4vw, 1.5rem);
+    color: var(--purple-light);
+    min-width: 20px;
+    transition: transform 0.3s ease;
+    margin-left: 15px;
+    font-weight: 300;
+}
+
+.faq-question.active .faq-toggle {
+    transform: rotate(45deg);
+}
+
+.faq-answer {
+    padding: 0 22px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+    background: var(--card-bg);
+}
+
+.faq-answer.active {
+    padding: 22px;
+    max-height: 1000px;
+}
+
+.faq-answer p {
+    color: var(--text-muted);
+    line-height: 1.8;
+    font-size: clamp(0.9rem, 3vw, 1rem);
+    font-weight: 300;
+}
+
+.faq-answer p strong {
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+
+.final-cta {
+    background: linear-gradient(135deg, var(--primary-black) 0%, #0f0a0f 100%);
+    text-align: center;
+    padding: 100px 0;
+}
+
+.final-statement {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    margin-bottom: 50px;
+    line-height: 1.2;
+    color: #ffffff;
+    letter-spacing: -1px;
+}
+
+.final-statement .highlight {
+    font-weight: 200;
+    color: var(--purple-light);
+}
+
+
+.footer {
+    background: #0a0a0a;
+    padding: 70px 0 0;
+    border-top: 1px solid rgba(183, 110, 121, 0.2);
+    position: relative;
+}
+
+.footer-main {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 45px;
+    padding-bottom: 45px;
+    border-bottom: 1px solid rgba(183, 110, 121, 0.15);
+}
+
+.footer-brand {
+    max-width: 380px;
+}
+
+.footer-logo-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.footer-logo-img {
+    height: 75px;
+    width: auto;
+    filter: drop-shadow(0 2px 8px rgba(183, 110, 121, 0.3));
+}
+
+.footer-logo-text {
+    font-family: 'Manrope', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--purple-light);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.footer-description {
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 30px;
+    font-weight: 300;
+}
+
+.footer-description strong {
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+.footer-social {
+    display: flex;
+    gap: 15px;
+}
+
+.social-link {
+    width: 45px;
+    height: 45px;
+    background: rgba(183, 110, 121, 0.1);
+    border: 1px solid rgba(183, 110, 121, 0.25);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    color: var(--purple-light);
+    font-size: 1.1rem;
+}
+
+.social-link:hover {
+    background: var(--purple-accent);
+    border-color: var(--purple-accent);
+    color: #ffffff;
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 20px rgba(176, 137, 104, 0.3);
+}
+
+.footer-links-group {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+}
+
+.footer-column h4 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 22px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.footer-column ul {
+    list-style: none;
+}
+
+.footer-column ul li {
+    margin-bottom: 14px;
+}
+
+.footer-column ul li a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 300;
+    transition: all 0.3s ease;
+    display: inline-block;
+    position: relative;
+}
+
+.footer-column ul li a::before {
+    content: '→';
+    position: absolute;
+    left: -20px;
+    opacity: 0;
+    transition: all 0.3s ease;
+    color: var(--purple-accent);
+}
+
+.footer-column ul li a:hover {
+    color: var(--purple-light);
+    padding-left: 20px;
+}
+
+.footer-column ul li a:hover::before {
+    opacity: 1;
+    left: 0;
+}
+
+.footer-bottom {
+    padding: 30px 0;
+    text-align: center;
+}
+
+.footer-bottom-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-weight: 300;
+}
+
+.footer-legal-links {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.footer-legal-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.3s ease;
+    font-weight: 400;
+}
+
+.footer-legal-links a:hover {
+    color: var(--purple-light);
+}
+
+
+@keyframes underlineFlow {
+    0% {
+        background-position: 0% 50%;
+        transform: scaleX(1);
+    }
+    50% {
+        background-position: 100% 50%;
+        transform: scaleX(1.05);
+    }
+    100% {
+        background-position: 0% 50%;
+        transform: scaleX(1);
+    }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+@media (min-width: 768px) and (max-width: 1024px) {
+    .container {
+        padding: 0 30px;
+    }
+
+    .logo-img {
+        height: 58px;
+    }
+
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 35px;
+    }
+
+    .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px;
+    }
+
+    .video-container iframe {
+        height: 380px;
+    }
+
+    .footer-main {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+        max-width: 100%;
+        text-align: center;
+    }
+
+    .footer-logo-container {
+        justify-content: center;
+    }
+
+    .footer-social {
+        justify-content: center;
+    }
+
+    .footer-links-group {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 45px;
+    }
+}
+
+
+@media (min-width: 1025px) {
+    .container {
+        padding: 0 40px;
+    }
+
+    .features-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 45px;
+    }
+
+    .team-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 55px;
+    }
+
+    .section {
+        padding: 120px 0;
+    }
+
+    .video-container {
+        max-width: 950px;
+    }
+
+    .video-container iframe {
+        height: 530px;
+    }
+
+    .footer-main {
+        grid-template-columns: 2fr 3fr;
+        gap: 70px;
+    }
+
+    .footer-brand {
+        max-width: 420px;
+    }
+
+    .footer-links-group {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 55px;
+    }
+
+    .footer-bottom-content {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+}
+
+
+@media (max-width: 767px) {
+    body {
+        font-size: 16px;
+    }
+
+    .hamburger {
+        display: flex !important;
+    }
+
+    .nav-links {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.98);
+        backdrop-filter: blur(15px);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 30px;
+        z-index: 9999;
+        padding: 20px;
+        opacity: 0;
+        transform: translateX(100%);
+        transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    .nav-links.mobile-active {
+        display: flex !important;
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    .nav-links li {
+        width: 100%;
+        max-width: 300px;
+        text-align: center;
+        opacity: 0;
+        transform: translateY(20px);
+        animation: slideIn 0.4s forwards;
+    }
+
+    .nav-links.mobile-active li:nth-child(1) { animation-delay: 0.1s; }
+    .nav-links.mobile-active li:nth-child(2) { animation-delay: 0.2s; }
+    .nav-links.mobile-active li:nth-child(3) { animation-delay: 0.3s; }
+    .nav-links.mobile-active li:nth-child(4) { animation-delay: 0.4s; }
+    .nav-links.mobile-active li:nth-child(5) { animation-delay: 0.5s; }
+
+    @keyframes slideIn {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .nav-links a {
+        font-size: 1.15rem;
+        padding: 18px 30px;
+        display: block;
+        width: 100%;
+        border: 1px solid rgba(183, 110, 121, 0.3);
+        border-radius: 10px;
+        transition: all 0.3s ease;
+        background: rgba(183, 110, 121, 0.05);
+        color: var(--text-color);
+        font-weight: 500;
+    }
+
+    .nav-links a::after {
+        display: none;
+    }
+
+    .nav-links a:active {
+        background: var(--purple-primary);
+        color: #ffffff;
+        transform: scale(0.98);
+    }
+
+    .hero {
+        padding: 110px 0 60px;
+        min-height: 85vh;
+    }
+
+    .section {
+        padding: 60px 0;
+    }
+
+    .container {
+        padding: 0 15px;
+    }
+
+    .video-container iframe {
+        height: 220px;
+    }
+
+    .logo-img {
+        height: 50px;
+    }
+
+    .logo-text {
+        font-size: 1.3rem;
+    }
+
+    .footer-logo-img {
+        height: 60px;
+    }
+    
+    
+    .feature-card:hover,
+    .team-card:hover,
+    .buy-now-btn:hover,
+    .social-link:hover,
+    .video-container:hover {
+        transform: none;
+        box-shadow: none;
+    }
+
+    .feature-card:active,
+    .team-card:active {
+        background: rgba(183, 110, 121, 0.08);
+    }
+
+    .buy-now-btn:active {
+        transform: scale(0.98);
+    }
+
+    #background-canvas {
+        display: none;
+    }
+
+    .footer-brand {
+        text-align: center;
+    }
+
+    .footer-logo-container {
+        justify-content: center;
+    }
+
+    .footer-social {
+        justify-content: center;
+    }
+
+    .footer-column {
+        text-align: center;
+    }
+
+    .footer-column ul li a::before {
+        display: none;
+    }
+
+    .footer-column ul li a:hover {
+        padding-left: 0;
+    }
+}
+
+
+@media (min-width: 1440px) {
+    .container {
+        padding: 0 60px;
+    }
+
+    .features-grid {
+        gap: 55px;
+    }
+
+    .team-grid {
+        gap: 65px;
+    }
+
+    .video-container {
+        max-width: 1050px;
+    }
+
+    .video-container iframe {
+        height: 590px;
+    }
+
+    .section {
+        padding: 140px 0;
+    }
+}
+
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--primary-black);
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--purple-primary), var(--purple-accent));
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, var(--purple-accent), var(--purple-light));
+}
+    </style>
+</head>
+<body>
+    
+    <canvas id="background-canvas"></canvas>
+
+    
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo-container">
+                    <!-- Both logos side by side -->
+                    <img src="logo.png" alt="Tyzil Logo Icon" class="logo-img">
+                    <img src="logo2.png" alt="Tyzil Logo Text" class="logo-img">
+                </div>
+                <button class="hamburger" aria-expanded="false" aria-label="Toggle mobile menu">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
+                <ul class="nav-links" role="navigation">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#mentorship">How It Works</a></li>
+                    <li><a href="#team">Who It's For</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#join">Join Now</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Stop Watching. Start Building.</h1>
+                <p class="hero-subtitle">Turn tutorial addiction into <strong>real skills</strong>. Build projects, get feedback, prove your work.</p>
+
+                <div class="cta-container">
+                    <div class="buy-now-section">
+                        <p class="buy-now-text">Stop Learning. Start Building.</p>
+                        <a href="https://payments.tyzil.in/" class="buy-now-btn">Join Tyzil</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="section video-section" id="mentorship">
+        <div class="container">
+            <h2 class="video-section-title">What is Tyzil?</h2>
+            <div class="video-container">
+        <iframe width="300" height="200" src="https://www.youtube.com/embed/VEDZHCC-1vM?si=RHKJ4qIk2XvJT6EZ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="section problem-section">
+        <div class="container">
+            <h2 class="section-title">Tutorial Hell is <strong>Real</strong>. <span class="problem-highlight">You're Stuck</span>.</h2>
+            <div class="problem-content">
+                <p class="problem-text">You watch courses but <strong>never apply</strong> what you learn.</p>
+                <p class="problem-text">You start learning skills and <strong>quit halfway</strong> through.</p>
+                <p class="problem-text">You don't have <strong>projects or proof</strong>. You feel busy but aren't progressing.</p>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">How <strong>Tyzil</strong> Works</h2>
+            <p class="section-subtitle colorized-subtitle">Learn → Apply → Build → Get Feedback. <strong>Structure + Pressure + Output.</strong></p>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3 class="feature-title">Choose Your Skill Track</h3>
+                    <p class="feature-description">Web dev, no-code, marketing, freelancing, AI tools. Pick one and build real projects.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-tasks"></i></div>
+                    <h3 class="feature-title">Weekly Challenges</h3>
+                    <p class="feature-description">Get real tasks every week. No theory. Build actual projects for your portfolio.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-eye"></i></div>
+                    <h3 class="feature-title">Public Accountability</h3>
+                    <p class="feature-description">Submit your work publicly. Get feedback from mentors and peers. Build in the open.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-rocket"></i></div>
+                    <h3 class="feature-title">Project-Based Learning</h3>
+                    <p class="feature-description">Learn by doing. Build real projects that prove your skills to clients and employers.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-comments"></i></div>
+                    <h3 class="feature-title">Mentor Feedback</h3>
+                    <p class="feature-description">Get direct feedback on your work. Improve with every project. Level up fast.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-users"></i></div>
+                    <h3 class="feature-title">Peer Pressure to Execute</h3>
+                    <p class="feature-description">Learn alongside serious builders. Peer pressure that helps you succeed.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="section team-section" id="team">
+        <div class="container">
+            <h2 class="section-title">Who Is <strong>Tyzil</strong> For?</h2>
+            <p class="section-subtitle">Beginners serious about skills. Students tired of theory. <strong>Aspiring freelancers.</strong> Builders who want proof of work.</p>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </div>
+                    <h3 class="team-name">Beginners</h3>
+                    <p class="team-role">Serious about learning real skills</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                            <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                        </svg>
+                    </div>
+                    <h3 class="team-name">Students</h3>
+                    <p class="team-role">Tired of theory, want practice</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                            <path d="M2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                        </svg>
+                    </div>
+                    <h3 class="team-name">Freelancers</h3>
+                    <p class="team-role">Need portfolio and proof of work</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="section faq-section" id="faq">
+        <div class="container">
+            <h2 class="section-title"><strong>Frequently</strong> Asked Questions</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Who is Tyzil for?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>Beginners</strong> serious about learning real skills. <strong>Students</strong> tired of theory. Aspiring <strong>freelancers</strong>. Anyone who wants projects and proof of work instead of certificates.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What skills can I build?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>Web development</strong> (projects first). <strong>No-code automation</strong>. Digital marketing execution. Freelancing workflows. <strong>AI tools</strong> and productivity systems.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How much does it cost?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Simple monthly pricing. <strong>Cheaper than wasting another year learning nothing.</strong></p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What if I quit halfway?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Then you stay stuck in <strong>tutorial hell forever</strong>. Tyzil is for people who actually want to build.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Can I do this while studying?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>Yes.</strong> Weekly challenges fit around school/college. Build skills <strong>while studying</strong>, not instead of studying.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What happens after I join?</span>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Pick your skill track. Get your first challenge. Submit your work. Get feedback. <strong>Start building immediately.</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="final-cta" id="join">
+        <div class="container">
+            <h2 class="final-statement">Build Skills <span class="highlight">or</span> Stay Stuck.</h2>
+            <div class="cta-container">
+                <div class="buy-now-section">
+                    <a href="https://payments.tyzil.in/" class="buy-now-btn">Join Tyzil Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="footer-logo-container">
+                        <!-- Both logos side by side -->
+                        <img src="logo.png" alt="Tyzil Logo Icon" class="footer-logo-img">
+                        <img src="logo2.png" alt="Tyzil Logo Text" class="footer-logo-img">
+                    </div>
+                    <p class="footer-description">
+                        Turn tutorial addicts into <strong>skilled builders</strong>. Real projects. Real feedback. Real skills.
+                    </p>
+                    <div class="footer-social">
+                      
+                        <a href="https://www.instagram.com/tyzil.co?igsh=czZkbTgxMWNkNHJ3&utm_source=qr" class="social-link" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/tyzil-%E2%80%94-6470133a2?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" class="social-link" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        
+                    </div>
+                </div>
+
+                <div class="footer-links-group">
+                    <div class="footer-column">
+                        <h4>Skills</h4>
+                        <ul>
+                            <li><a href="#">Web Development</a></li>
+                            <li><a href="#">No-Code Automation</a></li>
+                            <li><a href="#">Digital Marketing</a></li>
+                            <li><a href="#">Freelancing</a></li>
+                            <li><a href="#">AI Productivity</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Company</h4>
+                        <ul>
+                            <li><a href="#home">Home</a></li>
+                            <li><a href="#mentorship">How It Works</a></li>
+                            <li><a href="#team">Who It's For</a></li>
+                            <li><a href="#faq">FAQ</a></li>
+                            <li><a href="#join">Join Now</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-column">
+                        <h4>Support</h4>
+                        <ul>
+                           <li><a href="mailto:team@tyzil.online">Mail </a></li>
+                            <li><a href="https://wa.me/919968443615">Contact Us</a></li>
+    
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2025 Tyzil. All rights reserved.</p>
+                   
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('mobile-active');
+            hamburger.classList.toggle('active');
+            const isExpanded = hamburger.getAttribute('aria-expanded') === 'true';
+            hamburger.setAttribute('aria-expanded', !isExpanded);
+            
+    
+            document.body.style.overflow = navLinks.classList.contains('mobile-active') ? 'hidden' : '';
+        });
+
+        // Close mobile nav on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('mobile-active');
+                hamburger.classList.remove('active');
+                hamburger.setAttribute('aria-expanded', 'false');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // Closing by clicking outside
+        document.addEventListener('click', (e) => {
+            if (navLinks.classList.contains('mobile-active') && 
+                !navLinks.contains(e.target) && 
+                !hamburger.contains(e.target)) {
+                navLinks.classList.remove('mobile-active');
+                hamburger.classList.remove('active');
+                hamburger.setAttribute('aria-expanded', 'false');
+                document.body.style.overflow = '';
+            }
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // FAQ accordion
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const faqItem = question.parentElement;
+                const answer = faqItem.querySelector('.faq-answer');
+                const isActive = question.classList.contains('active');
+
+                document.querySelectorAll('.faq-question').forEach(q => {
+                    q.classList.remove('active');
+                    q.parentElement.querySelector('.faq-answer').classList.remove('active');
+                });
+
+                if (!isActive) {
+                    question.classList.add('active');
+                    answer.classList.add('active');
+                }
+            });
+        });
+
+        
+        const canvas = document.getElementById('background-canvas');
+        if (window.innerWidth >= 768) {
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const particles = [];
+            const particleCount = window.innerWidth < 768 ? 30 : 60;
+
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.size = Math.random() * 2 + 1;
+                    this.speedX = Math.random() * 0.5 - 0.25;
+                    this.speedY = Math.random() * 0.5 - 0.25;
+                    this.opacity = Math.random() * 0.5 + 0.2;
+                }
+
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+
+                    if (this.x > canvas.width) this.x = 0;
+                    if (this.x < 0) this.x = canvas.width;
+                    if (this.y > canvas.height) this.y = 0;
+                    if (this.y < 0) this.y = canvas.height;
+                }
+
+                draw() {
+                    ctx.fillStyle = `rgba(212, 145, 155, ${this.opacity})`;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+
+            function connectParticles() {
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const distance = Math.sqrt(dx * dx + dy * dy);
+
+                        if (distance < 150) {
+                            const opacity = 0.2 * (1 - distance / 150);
+                            ctx.strokeStyle = `rgba(176, 137, 104, ${opacity})`;
+                            ctx.lineWidth = 1;
+                            ctx.beginPath();
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                particles.forEach(particle => {
+                    particle.update();
+                    particle.draw();
+                });
+
+                connectParticles();
+                requestAnimationFrame(animate);
+            }
+
+            animate();
+
+            window.addEventListener('resize', () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            });
+        }
+    </script>
+</body>
+</html>
